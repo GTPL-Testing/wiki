@@ -59,6 +59,8 @@ Then, you'll be asked to fill in properties such as temp, enthalpy, or density. 
 
 <figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
 
+<mark style="color:red;">**Always enter a temperature for the oxidizer.**</mark> For N2O enter 298.15 K. If it is left blank, CEARun can run with an N2O enthalpy of zero, which drops its heat of formation (about +82 kJ/mol) and makes the performance come out far too low. Check the reactant table at the top of the output: the N2O row must not say `0.000` for ENERGY and TEMP.
+
 ### Select O/F Ratio
 
 Here, you have fields which you can choose to fill on either the left or right, not both (exactly like chamber pressure)!&#x20;
@@ -107,7 +109,14 @@ Click submit when you're ready, and voila! If you want it in a more organizable 
 
 Of course, we care more about interpreting results than we do about getting here. Below this is the result (<mark style="color:$warning;">**SCROLL ALL THE WAY TO BOTTOM**</mark>) for a 40 bar, O/F = 7.1, N2O/PW engine. Your results will be two sections for which one will be your input and the other your output.&#x20;
 
-For engine design, here are the things we typically care about the most:&#x20;
+<mark style="color:red;">**Do not use the numbers in this example for design.**</mark> This run was made with the N2O temperature left blank, so its reactant table shows N2O with ENERGY 0.000 and TEMP 0.000. An independent equilibrium calculation reproduces these numbers with a zero N2O enthalpy, and gives the following when the real enthalpy is used (40 bar, O/F = 7.1, ideal, expanded to 1 atm). Rerun CEA to get the final values.
+
+| N2O enthalpy | Chamber T | c\* | Isp |
+| --- | --- | --- | --- |
+| Zero (the example below) | 2764 K | 1410 m/s | 216 s |
+| Gas at 298.15 K (CEA database value) | about 3350 K | about 1607 m/s | about 250 s |
+
+The example still shows how to read the output. For engine design, here are the things we typically care about the most:&#x20;
 
 * ```
                    CHAMBER   THROAT     EXIT
