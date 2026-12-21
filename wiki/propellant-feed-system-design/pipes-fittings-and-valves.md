@@ -9,7 +9,7 @@ This is a quick reference for common feed system components you will be working 
   * We must keep track of our pressure rating of all components on the system.
 * Check material compatibility with the working fluid.
 * Avoid mixing fitting standards unless you know exactly what adapter is being used
-  * **For example:** don't ever try to put JIC 37 and JIC 45 together because the difference in their taper angles mean they will never seal properly).
+  * **For example:** don't ever try to put JIC 37 and SAE 45 together because the difference in their taper angles mean they will never seal properly).
 * Minimize unnecessary fittings since every fitting adds pressure drop and leak risk.
   * When possible, we want to use as little connectors as we can.&#x20;
 * Make sure flow direction is correct for valves, regulators, filters, and check valves.
@@ -53,7 +53,7 @@ Fittings connect tubes, valves, sensors, tanks, and other components.
 
 Common fitting types on our system:
 
-* AN fittings (JIC 37, JIC 45)
+* AN / JIC fittings (37 degree flare). SAE 45 degree flare fittings look similar but do not mate with these.
 * Compression fittings (Swagelok, Yorlock)
 * NPT fittings
 * Tube adapters
