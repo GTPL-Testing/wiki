@@ -17,7 +17,7 @@ Before running it, install the required Python packages:
 
 `python -m pip install cea numpy matplotlib`
 
-You do **not** need to update `CEA_EXE` or `CEA_DATA_DIR` anymore. The modified version calls the installed Python `cea` package directly instead of running an external NASA CEA executable.
+You do **not** need to update `CEA_EXE` or `CEA_DATA_DIR` anymore. The script finds the CEA executable and data folder inside the installed Python `cea` package.
 
 ```
 from pathlib import Path
@@ -107,7 +107,8 @@ def parse_property_row(out_text: str, row_name: str):
     for line in out_text.splitlines():
         line_clean = line.strip().upper().replace("D", "E")
         if line_clean.startswith(row_name.upper()):
-            nums = re.findall(float_pattern, line_clean)
+            # Skip the label itself: "M, (1/n)" contains a 1 that is not data.
+            nums = re.findall(float_pattern, line_clean[len(row_name):])
             return [safe_float(x) for x in nums]
 
     return []
