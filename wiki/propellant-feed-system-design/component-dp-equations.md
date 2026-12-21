@@ -228,6 +228,8 @@ $$
 
 Crane-style contraction losses depend on beta and contraction angle.
 
+**Note:** the contraction and expansion K values below have beta^4 in the denominator, so they go with the velocity in the **larger** pipe. If you use the velocity in the smaller pipe, drop the beta^4. Mixing the two makes the pressure drop wrong by a factor of 1/beta^4.
+
 For gradual contractions with angle <= 45 degrees:
 
 $$
