@@ -10,30 +10,31 @@ One common form of the Bartz correlation is:
 
 $$
 h_g =
-C \mu^{0.2} c_p Pr^{-0.6}
-\rho_0^{0.8}
-(c^*)^{-0.8}
-D_t^{-0.2}
-\left(\frac{A}{A_t}\right)^{-0.9}
+\frac{0.026}{D^{0.2}}
+\left(\frac{\mu^{0.2} c_p}{Pr^{0.6}}\right)
+\left(\rho v\right)^{0.8}
 \sigma
 $$
 
 where:
 
 * hg: hot-gas-side convective heat transfer coefficient
-* C: empirical constant that depends on the unit system being used
 * mu: gas dynamic viscosity
 * cp: gas specific heat at constant pressure
 * Pr: gas Prandtl number
-* rho0: stagnation gas density
+* rho: local gas density
+* v: local gas velocity, so rho\*v is the local mass flux
+* D: local diameter
 * c\*: characteristic velocity
+* pc: chamber pressure
 * Dt: throat diameter
+* Rc: throat radius of curvature
 * A: local cross-sectional area at the point being evaluated
 * At: throat area
 * A/At: local area ratio
 * sigma: correction factor for property variation through the boundary layer
 
-This form is the more generalized boundary-layer form of Bartz whereas a more commonly rocket based form can be found as:&#x20;
+This form is the more generalized boundary-layer form of Bartz whereas a more commonly rocket based form can be found as below. It follows from the first form because the local mass flux is (pc/c\*)(At/A):&#x20;
 
 $$
 h_g =
@@ -64,8 +65,20 @@ where the Reynolds number&#x20;is based on the local nozzle diameter and the c
 The correction factor&#x20;σ, sigma,  accounts for the steep temperature gradients across the boundary layer and is given by:
 
 $$
-\sigma = \left(\frac{T_{aw}}{T_w}\right)^{0.68} \left(\frac{T_{aw}}{T_0}\right)^{0.12}
+\sigma=
+\frac{1}
+{\left[\frac{1}{2}\frac{T_w}{T_0}\left(1+\frac{\gamma-1}{2}M^2\right)+\frac{1}{2}\right]^{0.68}
+\left[1+\frac{\gamma-1}{2}M^2\right]^{0.12}}
 $$
+
+where:
+
+* Tw: hot-gas-side wall temperature
+* T0: stagnation (chamber) temperature
+* gamma: gas specific heat ratio
+* M: local Mach number
+
+For a cooled wall sigma is usually between about 1 and 1.4. A much larger value means something is wrong.
 
 In practice, hg is calculated at different axial locations along the chamber and nozzle. Since the area ratio changes along the contour, Bartz gives us a way to estimate how the heat transfer coefficient changes from chamber to throat to nozzle exit. Being able to estimate the convective heat flux is the first step in all of regen design.&#x20;
 
